@@ -37,9 +37,10 @@ def aoc_input(
 
     with open(file_path) as f:
         if sep is None:
-            return f.read().rstrip("\n")
+            data = f.read().rstrip("\n")
+            return cast_type(data.strip() if strip else data)
         return [
-            cast_type(i.strip()) if strip else cast_type(i)
+            cast_type(i.strip() if strip else i)
             for i in f.read().rstrip("\n").split(sep)
         ]
 
