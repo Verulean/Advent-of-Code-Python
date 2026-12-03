@@ -55,7 +55,6 @@ def main(
         else:
             print(solution)
             copy(str(solution))
-    return solution
 
 
 if __name__ == "__main__":

@@ -37,6 +37,6 @@ def solve(data: str) -> tuple[int, str]:
     lengths.extend([17, 31, 73, 47, 23])
     sparse_hash = simulate_knotting(n, lengths, 64)
     dense_hash = [densify(sparse_hash[16 * block:16 * (block + 1)]) for block in range(16)]
-    knot_hash = "".join(hex(n)[2:] for n in dense_hash)
+    knot_hash = "".join(hex(n)[2:].rjust(2, "0") for n in dense_hash)
 
     return ans1, knot_hash
