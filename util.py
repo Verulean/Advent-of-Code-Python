@@ -179,7 +179,7 @@ def prime_factors(n: int) -> dict[int, int]:
         factors[n] += 1
     return factors
 
-def chinese_remainder_theorem(remainders, moduli) -> int:
+def chinese_remainder_theorem(remainders, moduli) -> int | None:
     # Decompose composite moduli into prime powers
     expanded_congruences = defaultdict(list)
     for remainder, modulo in zip(remainders, moduli):
@@ -207,13 +207,16 @@ def chinese_remainder_theorem(remainders, moduli) -> int:
         a += remainder * M * N
     return a
 
-def sync_cycles(starts, lengths, offsets) -> int:
+def sync_cycles(starts, lengths, offsets) -> int | None:
     """Returns the first iteration where all cycles coincide.
     
     Parameters:
     cycles - Iterable containing (cycle_start, cycle_length, end_offset)"""
     LCM = lcm(*lengths)
-    n = chinese_remainder_theorem((s + o for s, o in zip(starts, offsets)), lengths) % LCM
+    n = chinese_remainder_theorem((s + o for s, o in zip(starts, offsets)), lengths)
+    if n is None:
+        return n
+    n %= LCM
     return n if n > 0 else LCM
 
 def shoelace(xs, ys=None) -> int:
@@ -290,11 +293,11 @@ def merge_sort(A, f):
         l *= 2
     return A
 
-def grid_where(grid, value) -> set[tuple[int]]:
+def grid_where(grid, value) -> set[tuple[int, int]]:
     """Returns a set of indices where a grid is equal to a given value."""
     return { (i, j) for i, line in enumerate(grid) for j, elem in enumerate(line) if elem == value }
 
-def grid_find(grid, value) -> tuple[int] | None:
+def grid_find(grid, value) -> tuple[int, int] | None:
     """Returns the indices of the first occurrence of a given value in a grid."""
     for i, line in enumerate(grid):
         for j, elem in enumerate(line):
@@ -302,7 +305,7 @@ def grid_find(grid, value) -> tuple[int] | None:
                 return i, j
     return None
 
-def rotate_direction(direction, angle=90) -> tuple[int]:
+def rotate_direction(direction, angle=90) -> tuple[int, int]:
     """Rotates a direction by a given angle.
     
     Parameters:
