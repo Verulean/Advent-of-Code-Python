@@ -5,6 +5,7 @@ from operator import add, sub, mul
 import hashlib
 import numpy as np
 import re
+import z3
 
 
 # Classes
@@ -312,3 +313,21 @@ def rotate_direction(direction, angle=90) -> tuple[int, int]:
     direction - The direction to rotate, as a tuple of two ints.
     angle - The angle, in degrees, to rotate, where clockwise is positive. Must be a multiple of 45, defaults to 90"""
     return D8[(D8.index(direction) + angle // 45) % 8]
+
+# Z3
+def solve_equations(*equations, var_type=z3.Real) -> dict[str, str]:
+    vars = {}
+    solver = z3.Solver()
+    for equation in equations:
+        symbols = re.findall(r"[A-Za-z][\w\d]*", equation)
+        for symbol in symbols:
+            if symbol not in vars:
+                vars[symbol] = var_type(symbol)
+            var = vars[symbol]
+            exec(f"{symbol} = var")
+        exec(f"solver.add({equation})")
+    assert solver.check() == z3.sat
+    m = solver.model()
+    return {
+        name: m[var].as_string() for name, var in vars.items()
+    }

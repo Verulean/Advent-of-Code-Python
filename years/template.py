@@ -17,7 +17,7 @@ from util import gcd, lcm, prod, \
     ordch, quadratic, factors, prime_factors, \
     chinese_remainder_theorem, sync_cycles, shoelace, \
     md5, sha256, grid_to_string, to_array, merge, merge_sort, \
-    grid_find, grid_where, rotate_direction
+    grid_find, grid_where, rotate_direction, solve_equations
 import numpy as np
 
 
